@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>İlaç Cep Bilgi</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="top-band">
+        <div>
+          <p class="eyebrow">Türkiye ilaç arama notluğu</p>
+          <h1>İlaç Cep Bilgi</h1>
+          <p class="intro">
+            İlaç adını yaz, etken maddesini ve ne işe yaradığını kısa ve net gör.
+            Başlangıç verisi örnektir; güncel ruhsat/satış kontrolü için TİTCK ve eczacı doğrulaması gerekir.
+          </p>
+        </div>
+        <div class="source-card">
+          <span>Veri kaynağı yönü</span>
+          <strong>TİTCK ruhsatlı ürünler listesi</strong>
+          <a href="https://www.titck.gov.tr/dinamikmodul/85" target="_blank" rel="noreferrer">Güncel listeyi aç</a>
+          <a href="https://www.titck.gov.tr/kubkt" target="_blank" rel="noreferrer">KÜB/KT ara</a>
+        </div>
+      </section>
+
+      <section class="controls" aria-label="Arama ve filtreler">
+        <label class="search-box">
+          <span>İlaç, etken madde veya kullanım ara</span>
+          <input id="searchInput" type="search" placeholder="Örn: Parol, parasetamol, mide..." autocomplete="off" />
+        </label>
+        <label>
+          Kategori
+          <select id="categoryFilter"></select>
+        </label>
+        <label>
+          Sıralama
+          <select id="sortSelect">
+            <option value="name">Ada göre</option>
+            <option value="category">Kategoriye göre</option>
+            <option value="ingredient">Etken maddeye göre</option>
+          </select>
+        </label>
+      </section>
+
+      <section class="status-row" aria-live="polite">
+        <div><strong id="resultCount">0</strong> kayıt gösteriliyor</div>
+        <button id="resetButton" type="button">Filtreleri temizle</button>
+      </section>
+
+      <section id="medicineGrid" class="medicine-grid" aria-label="İlaç listesi"></section>
+
+      <section class="import-panel">
+        <div>
+          <h2>Kendi listenizi ekleyin</h2>
+          <p>
+            CSV dosyası içe aktarabilirsiniz. Kolonlar: <code>name</code>, <code>ingredient</code>,
+            <code>summary</code>, <code>category</code>, <code>form</code>, <code>status</code>.
+          </p>
+        </div>
+        <label class="file-picker">
+          CSV seç
+          <input id="csvInput" type="file" accept=".csv,text/csv" />
+        </label>
+      </section>
+
+      <section class="notice">
+        <strong>Önemli:</strong> Bu uygulama tanı, tedavi veya doz önerisi vermez. İlaç kullanımı, yan etki,
+        etkileşim, gebelik, çocuk kullanımı ve reçete konuları için doktorunuza veya eczacınıza danışın.
+      </section>
+    </main>
+
+    <template id="medicineTemplate">
+      <article class="medicine-card">
+        <div class="card-head">
+          <span class="category"></span>
+          <span class="status"></span>
+        </div>
+        <h2></h2>
+        <dl>
+          <div>
+            <dt>Etken madde</dt>
+            <dd class="ingredient"></dd>
+          </div>
+          <div>
+            <dt>Form</dt>
+            <dd class="form"></dd>
+          </div>
+        </dl>
+        <p class="summary"></p>
+      </article>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
